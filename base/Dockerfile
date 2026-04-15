@@ -71,10 +71,11 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
   && rm -rf /var/lib/apt/lists/*
 
 # Create directories and set ownership (combined for fewer layers)
-RUN mkdir -p /commandhistory /workspace /home/node/.claude /opt && \
+# vscode user (UID 1000) is pre-created by the base image
+RUN mkdir -p /commandhistory /workspace /home/vscode/.claude /opt && \
   touch /commandhistory/.bash_history && \
   touch /commandhistory/.zsh_history && \
-  chown -R node:node /commandhistory /workspace /home/node/.claude /opt
+  chown -R vscode:vscode /commandhistory /workspace /home/vscode/.claude /opt
 
 # Set environment variables
 ENV DEVCONTAINER=true
@@ -85,10 +86,10 @@ ENV VISUAL=nano
 WORKDIR /workspace
 
 # Switch to non-root user for remaining setup
-USER node
+USER vscode
 
 # Set PATH early so claude and other user-installed binaries are available
-ENV PATH="/home/node/.local/bin:$PATH"
+ENV PATH="/home/vscode/.local/bin:$PATH"
 
 # Install Claude Code natively with marketplace plugins
 RUN curl -fsSL https://claude.ai/install.sh | bash -s ${CLAUDE_CODE_VERSION} && \
@@ -102,12 +103,12 @@ RUN sh -c "$(curl -fsSL https://github.com/deluan/zsh-in-docker/releases/downloa
   -x
 
 # Copy zsh configuration (build context is repo root)
-COPY --chown=node:node templates/.zshrc /home/node/.zshrc.custom
+COPY --chown=vscode:vscode templates/.zshrc /home/vscode/.zshrc.custom
 
 # Append custom zshrc to the main one
-RUN echo 'source ~/.zshrc.custom' >> /home/node/.zshrc
+RUN echo 'source ~/.zshrc.custom' >> /home/vscode/.zshrc
 
 # Install enpalspec from npm (public package)
 USER root
 RUN npm install -g @enpal/enpalspec
-USER node
+USER vscode

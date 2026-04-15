@@ -1,4 +1,4 @@
-# enpaldev
+# enpal-ai-kit
 
 A CLI that stamps canonical devcontainer templates into brownfield projects and patches them for the detected tech stack.
 
@@ -7,20 +7,20 @@ A CLI that stamps canonical devcontainer templates into brownfield projects and 
 Run without installing:
 
 ```bash
-npx enpaldev init
+npx @enpal/enpal-ai-kit init
 ```
 
 Or install globally:
 
 ```bash
-npm install -g enpaldev
-enpaldev init
+npm install -g @enpal/enpal-ai-kit
+enpal-ai-kit init
 ```
 
 ## Usage
 
 ```
-enpaldev init [--network <name>]
+enpal-ai-kit init [--network <name>]
 ```
 
 Analyzes the current directory, writes `.devcontainer/devcontainer.json` and `.devcontainer/Dockerfile`, and applies stack-specific patches.
