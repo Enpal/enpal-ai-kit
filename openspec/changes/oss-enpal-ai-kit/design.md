@@ -66,13 +66,44 @@ GitHub Actions is the standard for public OSS, free on public repos, and require
 
 - **Copied analyzers/patchers diverge** → Without a shared package, bug fixes or new detections added to `enpaldev` must be manually ported to `enpal-ai-kit`. Mitigation: acceptable for v1; create a shared `@enpal/devcontainer-utils` package if divergence becomes painful.
 
+## Repo Layout
+
+`enpal-ai-kit` is a flat package (not a monorepo). Files live at the repo root:
+
+```
+/
+  package.json       ← name: "enpal-ai-kit", type: "module" (for .cjs output)
+  tsconfig.json
+  tsup.config.ts     ← publicDir: "templates", onSuccess: chmod +x dist/index.cjs
+  vitest.config.ts
+  .gitignore
+  src/
+    index.ts
+    analyzers/
+    patcher/
+    builders/
+    commands/
+  templates/          ← copied to dist/ root by tsup publicDir
+    Dockerfile
+    devcontainer.json
+    .zshrc
+  base/
+    Dockerfile        ← builds the GHCR base image
+  .github/
+    workflows/
+      ci.yml
+      image-build.yml
+```
+
+The initial commit imported the enpaldev monorepo layout (`packages/cli/`). Implementation migrates to this flat structure, removing `packages/`, `pnpm-workspace.yaml`, and `azure-pipelines.yml`.
+
 ## Migration Plan
 
 No migration path for existing `enpaldev` users — `enpal-ai-kit` is a new CLI, not a replacement or upgrade. Existing `enpaldev` users continue unchanged.
 
 First-time setup:
-1. Create new GitHub repo `enpal-ai-kit` (public) under the Enpal org
-2. Scaffold `package.json`, `tsconfig.json`, `tsup.config.ts` matching `enpaldev` structure
+1. ~~Create new GitHub repo `enpal-ai-kit` (public) under the Enpal org~~ ✅ Already exists at `github.com/Enpal/enpal-ai-kit` — the devcontainer workspace IS this repo
+2. Scaffold `package.json`, `tsconfig.json`, `tsup.config.ts` matching `enpaldev` structure (flat, not monorepo)
 3. Copy `src/analyzers/`, `src/patcher/`, `src/commands/init.ts`, template files — apply changes per spec
 4. Add CLI build/test workflow (`.github/workflows/ci.yml`)
 5. Add base image Dockerfile (`base/Dockerfile`) and image-build workflow (`.github/workflows/image-build.yml`); enable GHCR package visibility to public
