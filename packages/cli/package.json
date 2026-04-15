@@ -1,0 +1,26 @@
+{
+  "name": "enpaldev",
+  "version": "0.1.0",
+  "description": "CLI for bootstrapping devcontainer setup in AI-assisted development projects",
+  "bin": {
+    "enpaldev": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@clack/prompts": "^0.9.1",
+    "citty": "^0.1.6"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
