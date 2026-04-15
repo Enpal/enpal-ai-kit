@@ -40,15 +40,15 @@ describe("template assets are present and correct after build", () => {
     expect(beforeBoundary).not.toContain("RUN npm install");
   });
 
-  it("devcontainer.json remoteUser is node", () => {
+  it("devcontainer.json remoteUser is vscode", () => {
     const content = readFileSync(join(DIST_DIR, "devcontainer.json"), "utf8");
     const config = JSON.parse(content) as { remoteUser: string };
-    expect(config.remoteUser).toBe("node");
+    expect(config.remoteUser).toBe("vscode");
   });
 
-  it("devcontainer.json mounts reference /home/node/.claude", () => {
+  it("devcontainer.json mounts reference /home/vscode/.claude", () => {
     const content = readFileSync(join(DIST_DIR, "devcontainer.json"), "utf8");
-    expect(content).toContain("/home/node/.claude");
+    expect(content).toContain("/home/vscode/.claude");
   });
 });
 
