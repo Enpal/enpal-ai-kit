@@ -10,5 +10,5 @@ export default defineConfig({
   banner: {
     js: "#!/usr/bin/env node",
   },
-  onSuccess: "chmod +x dist/index.js",
+  onSuccess: "cp templates/.zshrc dist/.zshrc && chmod +x dist/index.cjs",
 });

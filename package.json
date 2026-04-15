@@ -1,11 +1,28 @@
 {
-  "name": "workspace",
-  "private": true,
+  "name": "enpal-ai-kit",
+  "version": "0.1.0",
+  "description": "Bootstrap a Claude Code devcontainer for any project — no auth required",
+  "type": "module",
+  "bin": {
+    "enpal-ai-kit": "./dist/index.cjs"
+  },
+  "files": [
+    "dist"
+  ],
   "packageManager": "pnpm@10.33.0",
   "scripts": {
-    "build": "pnpm -r build"
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@enpal/enpalspec": "github:Enpal/enpalspec"
+    "@clack/prompts": "^0.9.1",
+    "citty": "^0.1.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
   }
 }
