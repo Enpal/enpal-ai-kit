@@ -20,11 +20,11 @@
 
 ## 5. Manual Setup (one-time, out-of-band)
 
-- [ ] 5.1 First publish: locally run `npm publish --access public` (with npmjs auth) to register the package page on npmjs.com at `@enpal/enpal-ai-kit`
-- [ ] 5.2 Add Trusted Publisher on npmjs.com: package Settings → Trusted Publishers → add `enpal/enpal-ai-kit` repository + workflow `release.yml`
+- [x] 5.1 First publish: locally run `npm publish --access public` (with npmjs auth) to register the package page on npmjs.com at `@enpal/enpal-ai-kit`
+- [x] 5.2 Add Trusted Publisher on npmjs.com: package Settings → Trusted Publishers → add `enpal/enpal-ai-kit` repository + workflow `release.yml`
 
 ## 6. Verification
 
 - [x] 6.1 Run `pnpm build && pnpm test` — confirm no regressions from package rename
-- [ ] 6.2 Confirm `npx @enpal/enpal-ai-kit --version` works after first publish
-- [ ] 6.3 Push a test changeset to `main` and verify `release.yml` opens a version PR
+- [x] 6.2 Confirm `npx @enpal/enpal-ai-kit --version` works after first publish
+- [x] 6.3 Push a test changeset to `main` and verify `release.yml` opens a version PR

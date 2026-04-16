@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Base Dockerfile builds from MCR ubuntu with full tool stack
-The repository SHALL contain a base Dockerfile at `base/Dockerfile` that starts from `mcr.microsoft.com/devcontainers/base:ubuntu-24.04` and installs: Node.js LTS, Claude Code CLI (`npm install -g @anthropic-ai/claude-code`), `@enpal/enpalspec` (public npm), `gh` CLI, `git-delta`, `fzf`, `jq`, zsh, and the network firewall script matching the existing enpaldev Dockerfile stack.
+The repository SHALL contain a base Dockerfile at `base/Dockerfile` that starts from `mcr.microsoft.com/devcontainers/base:ubuntu-24.04` and installs: Node.js LTS, Claude Code CLI (`npm install -g @anthropic-ai/claude-code`), `@enpal/enpalspec` (public npm), `gh` CLI, `git-delta`, `fzf`, `jq`, zsh, and the network firewall script matching the existing enpaldev Dockerfile stack. The `vscode` user created by the MCR base is kept as the non-root user throughout.
 
 #### Scenario: Base Dockerfile FROM line
 - **WHEN** `base/Dockerfile` is read

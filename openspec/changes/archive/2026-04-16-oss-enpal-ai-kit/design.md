@@ -28,11 +28,11 @@ The codebase is already largely decoupled from Azure: the base image is public M
 
 A GitHub Actions image-build pipeline builds from `mcr.microsoft.com/devcontainers/base:ubuntu-24.04`, installs Node.js, Claude Code CLI (`npm install -g @anthropic-ai/claude-code`), enpalspec, `gh`, `git-delta`, `fzf`, `jq`, zsh, and the network firewall script — matching the existing enpaldev Dockerfile stack exactly. The result is published to `ghcr.io/enpal/enpal-ai-kit:latest` as a public GHCR package. The stamped Dockerfile template becomes a single `FROM ghcr.io/enpal/enpal-ai-kit:latest` line with nothing else.
 
-### 2. Container user: `node` (Anthropic default)
+### 2. Container user: `vscode` (MCR base default)
 
-**Chosen over:** switching to `vscode` to match `enpaldev`.
+**Chosen over:** switching to `node`.
 
-The Anthropic base sets up the `node` user. Fighting it (adding `vscode`, repointing home dir) adds complexity with no user-facing benefit. Home dir becomes `/home/node/`; the `~/.claude` named-volume mount path updates accordingly.
+`mcr.microsoft.com/devcontainers/base:ubuntu-24.04` pre-creates the `vscode` user (UID 1000) and sets up `/home/vscode/`. Since the base image is built from MCR — not from an Anthropic-published image — `vscode` is the natural non-root user. Renaming it to `node` would require extra `useradd`/`usermod` steps in `base/Dockerfile` with no user-facing benefit. Home dir is `/home/vscode/`; the `~/.claude` named-volume mount target is `/home/vscode/.claude`.
 
 ### 3. Separate repo (not a second `packages/kit/` in this monorepo)
 

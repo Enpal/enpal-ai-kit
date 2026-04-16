@@ -22,21 +22,21 @@ Below the `FROM` line, the Dockerfile template SHALL contain only the patcher bo
 
 ---
 
-### Requirement: devcontainer.json uses `node` as remote user
-The `enpal-ai-kit` `devcontainer.json` template SHALL set `"remoteUser": "node"` to match the Anthropic base image's default user.
+### Requirement: devcontainer.json uses `vscode` as remote user
+The `enpal-ai-kit` `devcontainer.json` template SHALL set `"remoteUser": "vscode"` to match the MCR base image's default user (`mcr.microsoft.com/devcontainers/base:ubuntu-24.04` pre-creates the `vscode` user).
 
-#### Scenario: Remote user is node
+#### Scenario: Remote user is vscode
 - **WHEN** the `devcontainer.json` template is read
-- **THEN** `"remoteUser"` is `"node"`
+- **THEN** `"remoteUser"` is `"vscode"`
 
 ---
 
 ### Requirement: devcontainer.json mounts `~/.claude` as a named volume
-The `devcontainer.json` template SHALL mount a named Docker volume to `/home/node/.claude` so that Claude Code configuration and credentials persist across container rebuilds.
+The `devcontainer.json` template SHALL mount a named Docker volume to `/home/vscode/.claude` so that Claude Code configuration and credentials persist across container rebuilds.
 
 #### Scenario: Named volume mount present
 - **WHEN** the `devcontainer.json` template is read
-- **THEN** `mounts` includes an entry that maps a named volume to `/home/node/.claude`
+- **THEN** `mounts` includes an entry that maps a named volume to `/home/vscode/.claude`
 
 ---
 
