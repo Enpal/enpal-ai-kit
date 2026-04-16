@@ -2,6 +2,10 @@
   "name": "@enpal/enpal-ai-kit",
   "version": "0.2.0",
   "description": "Bootstrap a Claude Code devcontainer for any project — no auth required",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Enpal/enpal-ai-kit"
+  },
   "type": "module",
   "bin": {
     "enpal-ai-kit": "./dist/index.cjs"
