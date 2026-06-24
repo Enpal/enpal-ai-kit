@@ -5,7 +5,7 @@ ARG TARGETOS
 ARG TARGETARCH
 
 # renovate: datasource=github-releases depName=anthropics/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.74
+ARG CLAUDE_CODE_VERSION=2.1.187
 
 # renovate: datasource=github-releases depName=deluan/zsh-in-docker
 ARG ZSH_IN_DOCKER_VERSION=1.2.1
@@ -15,6 +15,9 @@ ARG FZF_VERSION=0.67.0
 
 # renovate: datasource=github-releases depName=dandavison/delta
 ARG GIT_DELTA_VERSION=0.18.2
+
+# renovate: datasource=npm depName=@openai/codex
+ARG CODEX_VERSION=0.142.0
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -108,7 +111,9 @@ COPY --chown=vscode:vscode templates/.zshrc /home/vscode/.zshrc.custom
 # Append custom zshrc to the main one
 RUN echo 'source ~/.zshrc.custom' >> /home/vscode/.zshrc
 
-# Install enpalspec from npm (public package)
+# Install enpalspec and codex from npm (public packages)
 USER root
-RUN npm install -g @enpal/enpalspec
+RUN npm install -g @enpal/enpalspec \
+    && npm install -g @openai/codex@${CODEX_VERSION}
+RUN codex --version
 USER vscode
