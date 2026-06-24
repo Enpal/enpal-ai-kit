@@ -1,6 +1,6 @@
 {
   "name": "@enpal/enpal-ai-kit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Bootstrap a Claude Code devcontainer for any project — no auth required",
   "repository": {
     "type": "git",
